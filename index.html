@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Selina · AI Solutions Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+/* VOICE: a consulting report that you can operate — calm, evidence-first, then hands-on
+   IDEA: the printed strategy paper (cream, ruled tables, numbered exhibits) meets a lab bench (dark green instrument panels)
+   PICTURE: Exhibit 1 — the 7-stage revenue chain; two lab-bench applications you can run
+   COLOUR and TYPE: forest green #153F32, terracotta #C86645, cream #F6F1E8; Source Serif 4 / Noto Serif SC headings, IBM Plex Sans / Noto Sans SC body
+   LAYOUT: wide 1480 grid; hero → apps → scorer → positioning → workflow → cases → about → contact; EN/中文 toggle */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6F1E8,#0D1814);--paper:light-dark(#FFFFFF,#14231D);--ink:light-dark(#2F3833,#DCE5DF);--sub:light-dark(#5F6D66,#9FB0A7);
+--g:light-dark(#153F32,#9CCBB2);--t:light-dark(#C86645,#E58C6A);--td:light-dark(#B5532F,#F0A282);--line:light-dark(#DED5C7,#28392F);--mint:light-dark(#E8F1EA,#18291F);
+--lab:#0F2A21;--lab2:#163A2D;--labink:#DCE8E0;--labsub:#9DB8A9;
+--serif:"Source Serif 4","Noto Serif SC",Georgia,serif;--sans:"IBM Plex Sans","Noto Sans SC",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 var(--sans);overflow-x:clip}
+h1,h2,h3{font-family:var(--serif);margin:0;line-height:1.1;text-wrap:balance;color:var(--g)}
+h1{font-size:clamp(36px,4.6vw,58px)}h2{font-size:clamp(28px,3.2vw,42px)}h3{font-size:20px;line-height:1.25}
+:lang(zh) h1{line-height:1.2}:lang(zh) h2{line-height:1.25}
+p{margin:0}a{color:inherit}
+.band{padding:clamp(40px,6vw,88px) max(4vw,20px)}
+.wrap{max-width:1480px;margin:0 auto}
+.ex{font-size:13.5px;font-weight:600;color:var(--td);margin-bottom:12px}
+.lead{color:var(--sub);max-width:66ch;margin-top:14px;font-size:17px}
+.rule{border-top:1px solid var(--line)}
+button,input,select{font:inherit}
+:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:4px;padding:12px max(4vw,20px);flex-wrap:wrap;max-width:none}
+.brand{font-family:var(--serif);font-size:21px;font-weight:700;color:var(--g);margin-right:auto;text-decoration:none;white-space:nowrap}
+.brand i{font-style:normal;color:var(--sub);font-weight:600;margin:0 8px}
+.brand span{color:var(--t)}
+nav a.nl{text-decoration:none;font-size:15px;color:var(--sub);padding:9px 12px;border-radius:8px}
+nav a.nl:hover{color:var(--g);background:var(--mint)}
+nav a.cta{background:var(--g);color:var(--bg);font-weight:600;text-decoration:none;padding:10px 16px;border-radius:9px;margin-left:6px}
+.lang{display:flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-left:8px}
+.lang button{background:transparent;border:0;color:var(--sub);padding:8px 12px;min-height:40px;cursor:pointer;font-size:14px}
+.lang button.on{background:var(--t);color:#fff;font-weight:600}
+/* hero */
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;border-top:2px solid var(--g)}
+.proof div{padding:14px 14px 0 0;font-size:13.5px;color:var(--sub)}
+.proof strong{display:block;font-family:var(--serif);font-size:clamp(28px,3vw,40px);color:var(--g);line-height:1.1;white-space:nowrap}
+.proof strong small{font-size:.45em;font-weight:600;margin-left:2px}
+.proof div:first-child strong{color:var(--t)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:10px;background:var(--t);color:#fff;text-decoration:none;font-weight:600;border:0;cursor:pointer}
+.btn.line{background:transparent;color:var(--g);border:1px solid var(--line)}
+.exhibit{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:22px 22px 18px}
+.exhibit .cap{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--sub);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.exhibit .cap b{color:var(--g)}
+.chain{display:grid;gap:8px}
+.lk{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 12px;border-radius:8px;background:var(--mint);cursor:pointer;border:1px solid transparent;text-align:left;color:var(--ink)}
+.lk i{width:30px;height:30px;border-radius:50%;background:var(--g);color:var(--bg);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:13px}
+.lk b{display:block;color:var(--g);font-size:15px}.lk small{color:var(--sub);font-size:13px}
+.lk em{font-style:normal;font-size:12.5px;color:var(--sub);white-space:nowrap}
+.lk.on{background:var(--paper);border-color:var(--t)}.lk.on i{background:var(--t);color:#fff}
+.lk.gap{background:transparent;border:1px dashed var(--line)}.lk.gap i{background:transparent;color:var(--sub);border:1px dashed var(--sub)}
+.detail{margin-top:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;font-size:14px}
+.detail div{border-top:2px solid var(--line);padding-top:8px}.detail b{display:block;font-size:12.5px;color:var(--td);margin-bottom:2px}
+.apps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px}
+.app{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit}
+.app .no{font-family:var(--serif);font-size:28px;color:var(--line)}
+.app p{font-size:14.5px;color:var(--sub)}
+.app .st{margin-top:auto;font-size:12.5px;font-weight:600;color:var(--sub)}
+.app.live{background:var(--lab);border-color:var(--lab)}.app.live h3{color:#fff}.app.live p{color:var(--labsub)}.app.live .no{color:#2E5A48}.app.live .st{color:#F2B8A2}
+/* lab bench */
+.bench{background:var(--lab);color:var(--labink);border-radius:16px;padding:clamp(20px,3vw,40px);margin-top:28px}
+.bench h3{color:#fff;font-size:clamp(24px,3vw,34px)}
+.bhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:end;border-bottom:1px solid #2A4E40;padding-bottom:18px}
+.bhead p{color:var(--labsub);font-size:14.5px;max-width:62ch;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{background:var(--lab2);color:var(--labink);border:1px solid #2E5A48;border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.chips button.on{background:#C86645;border-color:#C86645;color:#fff}
+.bgrid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,48px);margin-top:22px}
+.sl{margin-bottom:16px}
+.sl label{display:flex;justify-content:space-between;font-size:14.5px;margin-bottom:6px}
+.sl label span{color:#F2B8A2;font-weight:600}
+.sl small{display:block;color:var(--labsub);font-size:12.5px;margin-top:2px}
+input[type=range]{width:100%;accent-color:#C86645;height:28px}
+.rank{display:grid;gap:8px}
+.rr{display:grid;grid-template-columns:1.6em 8em minmax(0,1fr) 3em 6.4em;gap:10px;align-items:center;font-size:14.5px}
+.rr .n{color:var(--labsub)}.rr .v{text-align:right;font-weight:700;color:#fff}
+.tr{height:12px;background:#1C4033;border-radius:6px;overflow:hidden}.tr div{height:100%;border-radius:6px;transition:width .35s}
+.pill{font-size:12px;font-weight:600;border-radius:999px;padding:3px 9px;text-align:center;white-space:nowrap}
+.verdict{margin-top:20px;background:var(--lab2);border-radius:10px;padding:16px 18px;font-size:15px}
+.verdict b{color:#F2B8A2}
+.bnote{font-size:12.5px;color:var(--labsub);margin-top:16px}
+.q{margin-bottom:16px}.q label{display:block;font-size:14px;color:var(--labsub);margin-bottom:7px}
+.stmt{font-family:var(--serif);font-size:clamp(20px,2vw,26px);line-height:1.35;color:#fff;border-left:3px solid #C86645;padding-left:16px}
+.ogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:20px}
+.ocard{background:var(--lab2);border-radius:10px;padding:16px 18px}
+.ocard h4{margin:0 0 10px;font-size:13.5px;color:#F2B8A2;font-weight:600}
+.mix{display:grid;grid-template-columns:6.5em minmax(0,1fr) 3em;gap:10px;align-items:center;font-size:14px;margin:6px 0}
+.mix span:last-child{text-align:right;font-weight:700;color:#fff}
+.ocard ol{margin:0;padding-left:1.25em;font-size:14.5px}.ocard li{margin-bottom:6px}
+.ocard p{font-size:14.5px}
+/* workflow */
+.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin-top:28px;counter-reset:f}
+.fs{padding:16px 14px 0 0;border-top:3px solid var(--line)}
+.fs.on{border-color:var(--t)}
+.fs b{display:block;color:var(--g);font-size:15px;margin-top:6px}
+.fs small{color:var(--sub);font-size:13px}
+.fs::before{counter-increment:f;content:counter(f);font-family:var(--serif);font-size:22px;color:var(--td)}
+.cases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:28px}
+.case{border-top:2px solid var(--g);padding-top:16px}
+.case .tg{font-size:12.5px;color:var(--td);font-weight:600}
+.case h3{margin:6px 0 10px}
+.case dl{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:6px 10px;font-size:14.5px;margin:0}
+.case dt{color:var(--sub)}.case dd{margin:0}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px)}
+.tl{display:grid;gap:14px;font-size:15px;align-content:start}
+.tl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px}
+.tl b{color:var(--g)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stack span{font-size:13.5px;border:1px solid var(--line);border-radius:6px;padding:5px 10px;background:var(--paper)}
+.contact{background:#153F32;color:#E8F1EA}
+.contact h2{color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:32px;align-items:center}
+form{display:grid;gap:10px}
+form input{min-height:48px;border-radius:10px;border:1px solid #2E5A48;background:#0F2A21;color:#fff;padding:0 14px;font-size:16px}
+#msg{font-size:14px;color:#F2B8A2;min-height:1.4em}
+footer{font-size:13.5px;color:var(--sub)}
+@media(max-width:1100px){.apps{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}nav a.nl{display:none}}
+@media(max-width:900px){.hero .wrap,.bgrid,.about,.contact .wrap{grid-template-columns:minmax(0,1fr)}.cases{grid-template-columns:minmax(0,1fr)}.flow{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}}
+@media(max-width:600px){.brand i,.brand .lab{display:none}nav a.cta{display:none}.proof{grid-template-columns:repeat(2,minmax(0,1fr))}.detail,.ogrid{grid-template-columns:minmax(0,1fr)}.rr{grid-template-columns:1.4em 6.5em minmax(0,1fr) 2.6em;font-size:13.5px}.rr .pill{grid-column:2/-1;justify-self:start}.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.tl div{grid-template-columns:minmax(0,1fr);gap:2px}.lk em{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+ <a class="brand" href="#top" data-t="brand">Selina<i>·</i><span class="lab">AI Solutions <span>Lab</span></span></a>
+ <a class="nl" href="#frameworks" data-t="n1">Frameworks</a><a class="nl" href="#apps" data-t="n2">Applications</a><a class="nl" href="#workflow" data-t="n3">Workflow Lab</a><a class="nl" href="#cases" data-t="n4">Case Studies</a><a class="nl" href="#about" data-t="n5">About</a>
+ <a class="cta" href="#contact" data-t="n6">Work with me</a>
+ <div class="lang" role="group" aria-label="Language"><button id="L-en" class="on">EN</button><button id="L-zh">中文</button></div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+ <div>
+  <div class="ex" data-t="h0">AI Solutions · GTM Engineering · RevOps</div>
+  <h1 data-t="h1">AI systems that take B2B exporters from market entry to closed deals</h1>
+  <p class="lead" data-t="h2">I design the frameworks, build the AI workflows, and deliver the strategy work — for manufacturers selling across borders.</p>
+  <div class="proof">
+   <div><strong data-t="pn1">15<small>people</small></strong><span data-t="pl1">Cross-border team I led</span></div>
+   <div><strong data-t="pn2">$1.7M<small>/yr</small></strong><span data-t="pl2">Amazon US sales</span></div>
+   <div><strong data-t="pn3">$2.1M<small>/yr</small></strong><span data-t="pl3">TikTok sales</span></div>
+   <div><strong>60<small>+</small></strong><span data-t="pl4">Production AI workflows</span></div>
+   <div><strong>10</strong><span data-t="pl5">Digital workers in daily use</span></div>
+   <div><strong>7</strong><span data-t="pl6">Stages of the revenue chain covered</span></div>
+  </div>
+  <div class="btns"><a class="btn" href="#lab" data-t="b1">Try the Market Entry Scorer</a><a class="btn line" href="#cases" data-t="b2">See case studies</a></div>
+ </div>
+ <div class="exhibit" id="frameworks">
+  <div class="cap"><b data-t="x1">Exhibit 1 · The Revenue Chain Framework</b><span data-t="x2">Select a stage</span></div>
+  <div class="chain" id="chain"></div>
+  <div class="detail" id="det"></div>
+ </div>
+</div></header>
+
+<section class="band rule" id="apps"><div class="wrap">
+ <div class="ex" data-t="a0">Applications</div>
+ <h2 data-t="a1">A lab of working tools, each built on a real engagement</h2>
+ <p class="lead" data-t="a2">Every application comes from a problem I have solved for a client. Two are live below; the rest are in build.</p>
+ <div class="apps" id="appList"></div>
+</div></section>
+
+<section class="band" id="lab" style="padding-top:0"><div class="wrap">
+ <div class="bench">
+  <div class="bhead">
+   <div><div class="ex" style="color:#F2B8A2" data-t="s0">Live application · 01</div><h3 data-t="s1">Market Entry Scorer</h3>
+    <p data-t="s2">Weigh what matters for your product, and see which countries to attack first, nurture, or skip.</p></div>
+   <div class="chips" id="presets"></div>
+  </div>
+  <div class="bgrid">
+   <div id="sliders"></div>
+   <div><div class="rank" id="rank" aria-live="polite"></div><div class="verdict" id="verdict"></div></div>
+  </div>
+  <p class="bnote" data-t="s3">Country scores here are illustrative, for demonstration. In client work, each factor is backed by 15 research tables with cited sources.</p>
+ </div>
+
+ <div class="bench" id="positioning" style="margin-top:24px">
+  <div class="bhead"><div><div class="ex" style="color:#F2B8A2" data-t="g0">Live application · 02</div><h3 data-t="g1">Social Positioning System</h3>
+   <p data-t="g2">Describe the company in six choices. Get a positioning line, a platform mix, content pillars and a first-30-day plan.</p></div></div>
+  <div class="bgrid">
+   <div id="qs"></div>
+   <div id="pos" aria-live="polite"></div>
+  </div>
+  <p class="bnote" data-t="g3">Simplified rules for demonstration. The full version runs the seven-angle positioning framework and produces a 16-page report.</p>
+ </div>
+</div></section>
+
+<section class="band rule" id="workflow"><div class="wrap">
+ <div class="ex" data-t="w0">Workflow Lab</div>
+ <h2 data-t="w1">How one strategy engagement runs, end to end</h2>
+ <p class="lead" data-t="w2">Six AI agents hand off to each other. A client's scattered spreadsheets go in; an annual strategy report and a pitch deck come out, sharing one set of numbers.</p>
+ <div class="flow" id="flow"></div>
+ <div class="btns"><button class="btn line" id="play" data-t="w3">▶ Replay the run</button></div>
+</div></section>
+
+<section class="band rule" id="cases"><div class="wrap">
+ <div class="ex" data-t="c0">Case Studies</div>
+ <h2 data-t="c1">Selected engagements</h2>
+ <p class="lead" data-t="c2">Client names withheld. Full write-ups with process replays are available on request.</p>
+ <div class="cases" id="caseList"></div>
+</div></section>
+
+<section class="band rule" id="about"><div class="wrap about">
+ <div>
+  <div class="ex" data-t="o0">About</div>
+  <h2 data-t="o1">Operator first, then systems builder</h2>
+  <p class="lead" data-t="o2">I ran cross-border e-commerce teams before I built AI systems, so I design for the person who has to hit the number. Today I teach overseas social media and deliver AI-driven strategy work for B2B manufacturers.</p>
+  <div class="stack"><span>Claude Code</span><span>Codex</span><span>Agent skills</span><span>Meta Ads</span><span>LinkedIn</span><span>CRM (Xiaoman, Yichayun)</span><span data-t="k1">HubSpot · learning</span><span data-t="k2">Clay · learning</span></div>
+ </div>
+ <div class="tl">
+  <div><b data-t="t1">Now</b><span data-t="t1d">AI workflow design, overseas social media courses, strategy delivery for B2B business owners</span></div>
+  <div><b data-t="t2">Before</b><span data-t="t2d">Led a 15-person cross-border team across Amazon US and TikTok</span></div>
+  <div><b data-t="t3">Earlier</b><span data-t="t3d">Consumer e-commerce and dropshipping operations</span></div>
+  <div><b data-t="t4">Focus</b><span data-t="t4d">B2B go-to-market: market research, positioning, lead generation, sales enablement</span></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contact"><div class="wrap">
+ <div><h2 data-t="f1">Building a go-to-market system for your B2B company?</h2><p style="margin-top:12px;color:#BFD3C7" data-t="f2">Tell me where you sell and what slows your pipeline. I will reply with where AI can help first.</p></div>
+ <form id="form"><input type="email" id="email" required placeholder="Your work email" aria-label="Work email"><button class="btn" type="submit" data-t="f3">Request a discovery call</button><p id="msg"></p></form>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="wrap" data-t="ft">Selina · AI Solutions Lab · Frameworks, applications and case work in B2B growth</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const ZH={brand:'Selina<i>·</i><span class="lab">AI 解决方案<span>实验室</span></span>',n1:'框架',n2:'应用',n3:'工作流实验室',n4:'案例',n5:'关于我',n6:'合作咨询',
+h0:'AI 解决方案 · GTM 工程 · 营收运营',h1:'用 AI 系统，带 B2B 出口企业从进入市场一路走到签单',h2:'我设计方法框架、搭建 AI 工作流，并交付战略咨询成果，服务做跨境销售的制造企业。',
+pn1:'15<small>人</small>',pl1:'带领的跨境团队',pn2:'¥1,200<small>万/年</small>',pl2:'亚马逊美国站年销售额',pn3:'¥1,500<small>万/年</small>',pl3:'TikTok 年销售额',pl4:'实际运行的 AI 工作流',pl5:'日常运转的数字人',pl6:'覆盖的营收链路环节',
+b1:'试用市场进入评分',b2:'查看案例',x1:'图表 1 · 营收链路框架',x2:'点选环节',
+a0:'应用',a1:'每一个工具，都来自一个真实项目',a2:'每个应用都对应我为客户解决过的真实问题。下面两个可以直接使用，其余正在开发。',
+s0:'在线应用 · 01',s1:'市场进入评分',s2:'按你的产品设置各因素权重，看清哪些国家该主攻、该培育、该放弃。',s3:'此处国家分数为演示用示例。实际项目中，每项因素都有 15 张调研表和引用来源支撑。',
+g0:'在线应用 · 02',g1:'社媒定位系统',g2:'用 6 个选择描述企业，得到定位语句、平台组合、内容支柱和首月计划。',g3:'演示版为简化规则。完整版运行七个定位框架，输出约 16 页报告。',
+w0:'工作流实验室',w1:'一个战略交付项目，从头到尾怎么跑',w2:'六个 AI 智能体接力完成：客户零散的表格进去，年度战略报告和路演 PPT 出来，两者共用同一套数字。',w3:'▶ 回放运行过程',
+c0:'案例',c1:'精选项目',c2:'客户名称已隐去。含过程回放的完整案例可按需提供。',
+o0:'关于我',o1:'先做操盘手，再做系统搭建者',o2:'我先带过跨境电商团队，后来才搭 AI 系统，所以我的设计始终围绕"要完成业绩的那个人"。现在我讲授海外社媒课程，并为 B2B 制造企业交付 AI 驱动的战略咨询。',
+k1:'HubSpot · 学习中',k2:'Clay · 学习中',t1:'现在',t1d:'AI 工作流设计、海外社媒课程、为 B2B 企业老板交付战略规划',t2:'此前',t2d:'带领 15 人跨境团队，运营亚马逊美国站和 TikTok',t3:'更早',t3d:'消费品电商与代发货运营',t4:'专注',t4d:'B2B 出海获客：市场调研、定位、线索获取、销售赋能',
+f1:'正在为你的 B2B 企业搭建获客体系？',f2:'告诉我你在哪些市场销售、销售管道卡在哪里，我会回复你 AI 最先能帮上忙的地方。',f3:'预约初步沟通',ft:'Selina · AI 解决方案实验室 · B2B 增长的框架、应用与案例'};
+const EN={};document.querySelectorAll('[data-t]').forEach(e=>EN[e.dataset.t]=e.innerHTML);
+let lang='en';const L=o=>o[lang];
+
+const stages=[
+ {n:{en:'Market selection',zh:'选市场'},s:{en:'Which countries first',zh:'先打哪些国家'},m:{en:'Country scoring model',zh:'国家评分模型'},a:{en:'Market research agents',zh:'市场调研智能体'},d:{en:'15-table market research pack',zh:'15 张调研表'}},
+ {n:{en:'Positioning',zh:'定位'},s:{en:'Seven-angle positioning',zh:'七个定位'},m:{en:'Positioning framework',zh:'定位框架'},a:{en:'Positioning report agent',zh:'定位报告智能体'},d:{en:'16-page positioning strategy',zh:'16 页定位战略报告'}},
+ {n:{en:'Content & brand',zh:'内容与品牌'},s:{en:'Founder-led content',zh:'老板 IP 内容'},m:{en:'Founder IP playbook',zh:'老板 IP 方法'},a:{en:'Account planning + script agents',zh:'账号策划与脚本智能体'},d:{en:'Account plan, script library',zh:'账号方案、脚本库'}},
+ {n:{en:'Paid acquisition',zh:'投流获客'},s:{en:'Meta ads readiness',zh:'Meta 广告适配'},m:{en:'Ad-fit assessment',zh:'广告适配评估'},a:{en:'Ad positioning agent',zh:'广告定位智能体'},d:{en:'Campaign positioning sheet',zh:'广告定位表'}},
+ {n:{en:'Outreach & close',zh:'开发与成交'},s:{en:'Prospect to signed deal',zh:'从开发到签单'},m:{en:'AI sales playbook',zh:'AI 销售方法'},a:{en:'15 sales skills',zh:'15 套成交技能'},d:{en:'Outreach, follow-up, quote handling',zh:'开发信、跟进、报价应对'}},
+ {n:{en:'Annual planning',zh:'年度规划'},s:{en:'Strategy and budget',zh:'战略与预算'},m:{en:'Planning method',zh:'规划方法'},a:{en:'Reconcile + forecast agents',zh:'对账与测算智能体'},d:{en:'Annual strategy report + deck',zh:'年度战略报告 + 路演 PPT'}},
+ {n:{en:'Team & performance',zh:'团队与绩效'},s:{en:'People and incentives',zh:'人员与激励'},m:{en:'Team structure method',zh:'团队架构方法'},a:{en:'In build',zh:'开发中'},d:{en:'In build',zh:'开发中'},gap:1}
+];
+let sel=0;
+function drawChain(){
+ $('#chain').innerHTML=stages.map((s,i)=>`<button class="lk${i===sel?' on':''}${s.gap?' gap':''}" data-i="${i}"><i>${i+1}</i><span><b>${L(s.n)}</b><small>${L(s.s)}</small></span><em>${s.gap?L({en:'In build',zh:'开发中'}):L({en:'Live',zh:'已运行'})}</em></button>`).join('');
+ const s=stages[sel],h=lang==='en'?['Method','System','Deliverable']:['方法','系统','交付物'];
+ $('#det').innerHTML=`<div><b>${h[0]}</b>${L(s.m)}</div><div><b>${h[1]}</b>${L(s.a)}</div><div><b>${h[2]}</b>${L(s.d)}</div>`;
+}
+$('#chain').addEventListener('click',e=>{const b=e.target.closest('.lk');if(b){sel=+b.dataset.i;drawChain()}});
+
+const apps=[
+ {h:{en:'Market Entry Scorer',zh:'市场进入评分'},p:{en:'Rank countries by weighted factors and get an attack / nurture / skip call.',zh:'按加权因素给国家排名，给出主攻、培育或放弃的判断。'},live:'#lab'},
+ {h:{en:'Social Positioning System',zh:'社媒定位系统'},p:{en:'Turn a company profile into a platform, content and lead-capture plan.',zh:'把企业画像变成平台、内容和询盘承接方案。'},live:'#positioning'},
+ {h:{en:'Meta Ads Budget Simulator',zh:'Meta 广告预算模拟器'},p:{en:'Model spend, cost per lead and break-even before the first campaign.',zh:'投放前先算清花费、单个线索成本和回本点。'}},
+ {h:{en:'ICP Builder & Account Scoring',zh:'理想客户画像与客户评分'},p:{en:'Define the ideal customer, then score target accounts against it.',zh:'先定义理想客户，再给目标客户逐个打分。'}},
+ {h:{en:'Inquiry Quality Grader',zh:'询盘质量评估'},p:{en:'Grade inbound inquiries so sales spends time on buyers, not browsers.',zh:'给询盘分级，让销售把时间花在真买家身上。'}}
+];
+function drawApps(){$('#appList').innerHTML=apps.map((a,i)=>`<a class="app${a.live?' live':''}" href="${a.live||'#apps'}"><span class="no">0${i+1}</span><h3>${L(a.h)}</h3><p>${L(a.p)}</p><span class="st">${a.live?L({en:'Live below ↓',zh:'下方可用 ↓'}):L({en:'In build',zh:'开发中'})}</span></a>`).join('')}
+
+/* scorer */
+const F=[
+ {k:'size',n:{en:'Market size',zh:'市场规模'},h:{en:'Demand for the product category',zh:'该品类的需求量'}},
+ {k:'growth',n:{en:'Growth',zh:'增长性'},h:{en:'Momentum over the next 3 years',zh:'未来 3 年的增长势头'}},
+ {k:'comp',n:{en:'Low competition',zh:'竞争宽松度'},h:{en:'Fewer entrenched suppliers scores higher',zh:'当地强势供应商越少，分越高'}},
+ {k:'access',n:{en:'Trade access',zh:'贸易便利度'},h:{en:'Tariffs, logistics, certification burden',zh:'关税、物流、认证门槛'}},
+ {k:'digital',n:{en:'Digital reach',zh:'线上触达'},h:{en:'How well buyers can be reached online',zh:'买家能否在线上被触达'}},
+ {k:'price',n:{en:'Price fit',zh:'价格匹配'},h:{en:'Buyers accept your price band',zh:'买家能否接受你的价格带'}}
+];
+const C=[
+ {n:{en:'United States',zh:'美国'},v:{size:10,growth:5,comp:3,access:4,digital:9,price:8}},
+ {n:{en:'Germany',zh:'德国'},v:{size:8,growth:4,comp:3,access:7,digital:7,price:7}},
+ {n:{en:'Mexico',zh:'墨西哥'},v:{size:6,growth:8,comp:6,access:8,digital:7,price:7}},
+ {n:{en:'Saudi Arabia',zh:'沙特阿拉伯'},v:{size:6,growth:8,comp:6,access:7,digital:8,price:8}},
+ {n:{en:'UAE',zh:'阿联酋'},v:{size:4,growth:7,comp:5,access:9,digital:9,price:8}},
+ {n:{en:'Vietnam',zh:'越南'},v:{size:5,growth:9,comp:5,access:7,digital:7,price:4}},
+ {n:{en:'Brazil',zh:'巴西'},v:{size:7,growth:6,comp:6,access:3,digital:8,price:5}},
+ {n:{en:'Poland',zh:'波兰'},v:{size:5,growth:6,comp:6,access:7,digital:6,price:6}}
+];
+const P=[
+ {n:{en:'Industrial equipment',zh:'工业设备'},w:{size:3,growth:3,comp:4,access:4,digital:2,price:4}},
+ {n:{en:'Components & materials',zh:'零部件与原材料'},w:{size:4,growth:3,comp:3,access:5,digital:2,price:5}},
+ {n:{en:'Consumer goods',zh:'消费品'},w:{size:4,growth:3,comp:2,access:3,digital:5,price:3}}
+];
+let preset=0;const w={...P[0].w};
+const tier=s=>s>=7?[{en:'Attack',zh:'主攻'},'#C86645','#fff']:s>=6.3?[{en:'Secondary',zh:'次攻'},'#E3A58A','#153F32']:s>=5.5?[{en:'Nurture',zh:'培育'},'#A9C4B4','#153F32']:[{en:'Hold',zh:'暂缓'},'#DDD5C6','#153F32'];
+function drawPresets(){$('#presets').innerHTML=P.map((p,i)=>`<button class="${i===preset?'on':''}" data-i="${i}">${L(p.n)}</button>`).join('')}
+function drawSliders(){$('#sliders').innerHTML=F.map(f=>`<div class="sl"><label for="w-${f.k}">${L(f.n)}<span id="o-${f.k}">${w[f.k]}</span></label><input type="range" id="w-${f.k}" data-k="${f.k}" min="0" max="5" step="1" value="${w[f.k]}"><small>${L(f.h)}</small></div>`).join('')}
+function score(c){let s=0,t=0;F.forEach(f=>{s+=w[f.k]*c.v[f.k];t+=w[f.k]});return t?s/t:0}
+function drawRank(){
+ const r=C.map(c=>({c,s:score(c)})).sort((a,b)=>b.s-a.s);
+ $('#rank').innerHTML=r.map((x,i)=>{const t=tier(x.s);return `<div class="rr"><span class="n">${i+1}</span><b>${L(x.c.n)}</b><div class="tr"><div style="width:${x.s*10}%;background:${t[1]}"></div></div><span class="v">${x.s.toFixed(1)}</span><span class="pill" style="background:${t[1]};color:${t[2]}">${L(t[0])}</span></div>`}).join('');
+ const act=F.filter(f=>w[f.k]>0);
+ if(!act.length){$('#verdict').innerHTML=L({en:'<b>Set at least one weight</b> to see a ranking.',zh:'<b>至少设置一项权重</b>，才能看到排名。'});return}
+ const top=r[0],tw=act.map(f=>({f,c:w[f.k]*top.c.v[f.k]})).sort((a,b)=>b.c-a.c).slice(0,2),weak=[...act].sort((a,b)=>top.c.v[a.k]-top.c.v[b.k])[0],att=r.filter(x=>x.s>=7).length;
+ const nm=L(top.c.n),tws=tw.map(x=>L(x.f.n));
+ $('#verdict').innerHTML=lang==='en'
+  ?`<b>Lead with ${nm}.</b> It wins on ${tws.map(s=>s.toLowerCase()).join(' and ')}. Watch ${L(weak.n).toLowerCase()} before committing budget. ${att>2?`${att} markets clear the attack line — pick two, or focus will suffer.`:att===0?'No market clears the attack line yet; start with one pilot market.':''}`
+  :`<b>首选${nm}。</b>它胜在${tws.join('和')}。投入预算前，先看清${L(weak.n)}这一项。${att>2?`有 ${att} 个市场过了主攻线，只挑两个，否则精力会分散。`:att===0?'目前没有市场过主攻线，建议先选一个试点市场。':''}`;
+}
+$('#presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;preset=+b.dataset.i;Object.assign(w,P[preset].w);drawPresets();drawSliders();drawRank()});
+$('#sliders').addEventListener('input',e=>{const k=e.target.dataset.k;if(!k)return;w[k]=+e.target.value;$('#o-'+k).textContent=w[k];preset=-1;drawPresets();drawRank()});
+
+/* positioning */
+const Q=[
+ {id:'p',l:{en:'Product',zh:'产品类型'},o:[{en:'Industrial equipment',zh:'工业设备',s:'industrial equipment',z:'工业设备'},{en:'Components & materials',zh:'零部件与原材料',s:'components and materials',z:'零部件与原材料'},{en:'Consumer goods',zh:'消费品',s:'consumer goods',z:'消费品'}]},
+ {id:'m',l:{en:'Target market',zh:'目标市场'},o:[{en:'North America & Europe',zh:'北美与欧洲',s:'North America and Europe',z:'北美和欧洲'},{en:'Middle East & Africa',zh:'中东与非洲',s:'the Middle East and Africa',z:'中东和非洲'},{en:'SE Asia & LatAm',zh:'东南亚与拉美',s:'Southeast Asia and Latin America',z:'东南亚和拉美'}]},
+ {id:'b',l:{en:'Main buyer',zh:'主要买家'},o:[{en:'Engineers & procurement',zh:'工程与采购',s:'engineering and procurement teams',z:'工程与采购团队'},{en:'Distributors & importers',zh:'经销商与进口商',s:'distributors and importers',z:'经销商和进口商'},{en:'Business owners',zh:'企业老板',s:'business owners',z:'企业老板'}]},
+ {id:'v',l:{en:'Typical deal size',zh:'平均客单价'},o:[{en:'Under $10k',zh:'1万美金以下'},{en:'$10k–100k',zh:'1–10万美金'},{en:'Over $100k',zh:'10万美金以上'}]},
+ {id:'e',l:{en:'Strongest edge',zh:'最强优势'},o:[{en:'Engineering & customization',zh:'工程与定制',s:'engineering-led',z:'以工程能力见长',x:'turns custom specs into working products',xz:'能把定制需求做成可用的产品'},{en:'Capacity & lead time',zh:'产能与交期',s:'high-capacity, fast-delivery',z:'产能大、交期快',x:'ships on time at scale',xz:'能按时大批量交付'},{en:'Certifications & quality',zh:'认证与质量',s:'certified, quality-proven',z:'认证齐全、质量可验证',x:'passes the audits your customers require',xz:'能通过你的客户要求的各项审核'}]},
+ {id:'t',l:{en:'People for social media',zh:'社媒人手'},o:[{en:'None yet',zh:'暂时没有'},{en:'1 person',zh:'1 人'},{en:'2 or more',zh:'2 人以上'}]}
+];
+const A={p:0,m:0,b:0,v:1,e:0,t:1};
+const PL={LinkedIn:'LinkedIn',Facebook:'Facebook',YouTube:'YouTube',Instagram:'Instagram',TikTok:'TikTok',WhatsApp:'WhatsApp'};
+function drawQs(){$('#qs').innerHTML=Q.map(q=>`<div class="q"><label>${L(q.l)}</label><div class="chips">${q.o.map((o,i)=>`<button data-q="${q.id}" data-i="${i}" class="${A[q.id]===i?'on':''}">${L(o)}</button>`).join('')}</div></div>`).join('')}
+function drawPos(){
+ const p={LinkedIn:2,Facebook:2,YouTube:2,Instagram:1,TikTok:1,WhatsApp:1},add=o=>{for(const k in o)p[k]=Math.max(0,p[k]+o[k])};
+ add([{LinkedIn:3,YouTube:1},{Facebook:3,WhatsApp:3},{Facebook:2,TikTok:2,WhatsApp:2}][A.m]);
+ add([{LinkedIn:2,YouTube:3},{Facebook:1,WhatsApp:2,LinkedIn:1},{Facebook:1,Instagram:1,TikTok:1,LinkedIn:1}][A.b]);
+ add([{YouTube:2},{LinkedIn:1},{Instagram:3,TikTok:3,LinkedIn:-2}][A.p]);
+ const keep=[2,3,4][A.t],top=Object.entries(p).sort((a,b)=>b[1]-a[1]).slice(0,keep),sum=top.reduce((s,x)=>s+x[1],0);
+ let pct=top.map(x=>Math.round(x[1]/sum*100));pct[0]+=100-pct.reduce((a,b)=>a+b,0);
+ const qo=id=>Q.find(q=>q.id===id).o[A[id]],pr=qo('p'),mk=qo('m'),by=qo('b'),ed=qo('e');
+ const stmt=lang==='en'?`For ${by.s} in ${mk.s}, we are the ${ed.s} ${pr.s} supplier that ${ed.x}.`:`面向${mk.z}的${by.z}，我们是${ed.z}的${pr.z}供应商，${ed.xz}。`;
+ const pil=[
+  [{en:'Solved problems: one customer spec, start to finish',zh:'解决难题：一个客户需求从头到尾怎么做出来'},{en:'Capacity and lead time, shown not claimed',zh:'产能与交期：用画面证明，不靠口号'},{en:'Quality proof: tests, certificates, inspection',zh:'质量证据：测试、认证、验货全过程'}][A.e],
+  [{en:'Technical deep-dives and selection guides',zh:'技术讲解与选型指南'},{en:'Margin and market support for resellers',zh:'经销商的利润空间与市场支持'},{en:'Return-on-investment stories from similar customers',zh:'同类客户的投资回报故事'}][A.b],
+  {en:'Founder and factory: the people behind the product',zh:'老板与工厂：产品背后的人'}];
+ const cap=A.v===2||(A.m===0&&A.p!==2)?{en:'Website inquiry form plus LinkedIn direct messages',zh:'官网询盘表单 + LinkedIn 私信'}:A.m===1?{en:'WhatsApp click-to-chat ads',zh:'WhatsApp 点击即聊广告'}:{en:'Meta instant-form lead ads',zh:'Meta 表单广告'};
+ const plan=[
+  [{en:'Name one part-time owner; publish 3 posts a week',zh:'指定一名兼职负责人，每周发 3 条'},{en:'Run a weekly content calendar of 5 posts',zh:'建立每周 5 条的内容日历'},{en:'Split roles: one creates, one handles inquiries',zh:'分工：一人做内容，一人接询盘'}][A.t],
+  {en:`Rebuild the ${top[0][0]} profile around the positioning line`,zh:`围绕定位语句，重做 ${top[0][0]} 主页`},
+  A.v===2?{en:'Skip ads for now; pair content with outreach to 30 target accounts',zh:'先不投广告，用内容配合主动开发 30 个目标客户'}:{en:'Test ads with a small budget once 2–3 posts prove engagement',zh:'等 2–3 条内容跑出互动，再小预算测试广告'}];
+ const h=lang==='en'?['Positioning line','Platform mix','Content pillars','Lead capture','First 30 days']:['定位语句','平台组合','内容支柱','询盘承接','首月三件事'];
+ $('#pos').innerHTML=`<div class="ex" style="color:#F2B8A2">${h[0]}</div><p class="stmt">${stmt}</p>
+ <div class="ogrid"><div class="ocard"><h4>${h[1]}</h4>${top.map((x,i)=>`<div class="mix"><span>${PL[x[0]]}</span><div class="tr"><div style="width:${pct[i]}%;background:${i?'#A9C4B4':'#C86645'}"></div></div><span>${pct[i]}%</span></div>`).join('')}</div>
+ <div class="ocard"><h4>${h[2]}</h4><ol>${pil.map(x=>`<li>${L(x)}</li>`).join('')}</ol></div>
+ <div class="ocard"><h4>${h[3]}</h4><p>${L(cap)}</p></div>
+ <div class="ocard"><h4>${h[4]}</h4><ol>${plan.map(x=>`<li>${L(x)}</li>`).join('')}</ol></div></div>`;
+}
+$('#qs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;A[b.dataset.q]=+b.dataset.i;drawQs();drawPos()});
+
+/* workflow + cases */
+const steps=[[{en:'Intake check',zh:'资料体检'},{en:'Identify files by content',zh:'按内容识别文件'}],[{en:'Merge',zh:'表格整合'},{en:'Combine four business tables',zh:'合并四张业务表'}],[{en:'Reconcile',zh:'对账'},{en:'Cross-check every figure',zh:'逐项交叉核对'}],[{en:'Forecast',zh:'测算'},{en:'Three revenue scenarios',zh:'三档收入测算'}],[{en:'Report',zh:'报告'},{en:'Annual strategy report',zh:'年度战略报告'}],[{en:'Deck',zh:'路演 PPT'},{en:'Pitch deck, same numbers',zh:'与报告同一套数字'}]];
+function drawFlow(){$('#flow').innerHTML=steps.map(s=>`<div class="fs"><b>${L(s[0])}</b><small>${L(s[1])}</small></div>`).join('')}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let tm=[];
+$('#play').addEventListener('click',()=>{tm.forEach(clearTimeout);tm=[];const fs=[...document.querySelectorAll('.fs')];fs.forEach(x=>x.classList.remove('on'));fs.forEach((x,i)=>tm.push(setTimeout(()=>x.classList.add('on'),reduce?0:i*500)))});
+const cases=[
+ {t:{en:'Annual planning',zh:'年度规划'},h:{en:"Strategy delivery at scale for a business owners' program",zh:'为企业老板项目批量交付年度战略'},p:{en:'Each member sent scattered research and budget sheets; reports took days and numbers drifted between report and deck.',zh:'每位学员交来零散的调研和预算表，一份报告要做好几天，报告和 PPT 的数字还对不上。'},s:{en:'Six-agent pipeline: intake, merge, reconcile, forecast, report, deck.',zh:'六个智能体接力：体检、整合、对账、测算、报告、PPT。'},r:{en:'Every member receives a full annual plan with one consistent set of numbers.',zh:'每位学员都拿到一份完整年度规划，数字前后一致。'}},
+ {t:{en:'Founder-led content',zh:'老板 IP'},h:{en:'Overseas founder brand for an industrial fan manufacturer',zh:'为一家工业风机制造企业打造老板海外 IP'},p:{en:'Strong factory, no voice in overseas markets.',zh:'工厂实力强，但在海外市场没有声量。'},s:{en:'Founder interview → persona → market research → account plan → script agent.',zh:'老板访谈 → 人设 → 市场调研 → 账号策划 → 脚本智能体。'},r:{en:'A complete IP plan and a reusable script engine for the team.',zh:'一套完整 IP 方案，加一个团队可复用的脚本引擎。'}},
+ {t:{en:'Positioning',zh:'定位'},h:{en:'Market entry and social positioning reports for B2B owners',zh:'为 B2B 企业老板出具市场进入与社媒定位报告'},p:{en:'Owners knew their product, not which market or message to lead with.',zh:'老板懂产品，但不清楚该先打哪个市场、讲什么话。'},s:{en:'Seven-angle positioning framework run by a report agent.',zh:'由报告智能体运行七个定位框架。'},r:{en:'Print-ready positioning strategy for each participant company.',zh:'每家参会企业都拿到一份可打印的定位战略。'}}
+];
+function drawCases(){const h=lang==='en'?['Problem','System','Result']:['问题','方案','结果'];$('#caseList').innerHTML=cases.map(c=>`<article class="case"><span class="tg">${L(c.t)}</span><h3>${L(c.h)}</h3><dl><dt>${h[0]}</dt><dd>${L(c.p)}</dd><dt>${h[1]}</dt><dd>${L(c.s)}</dd><dt>${h[2]}</dt><dd>${L(c.r)}</dd></dl></article>`).join('')}
+
+$('#form').addEventListener('submit',e=>{e.preventDefault();$('#msg').textContent=L({en:'This is a prototype — the form is not connected yet, so nothing was sent.',zh:'这是原型页面，表单还没有接入后台，所以没有发出。'})});
+
+function setLang(l){
+ lang=l;document.documentElement.lang=l==='zh'?'zh-CN':'en';
+ document.querySelectorAll('[data-t]').forEach(e=>{const v=(l==='zh'?ZH:EN)[e.dataset.t];if(v!==undefined)e.innerHTML=v});
+ $('#L-en').classList.toggle('on',l==='en');$('#L-zh').classList.toggle('on',l==='zh');
+ $('#email').placeholder=l==='en'?'Your work email':'你的工作邮箱';$('#msg').textContent='';
+ document.title=l==='en'?'Selina · AI Solutions Lab':'Selina · AI 解决方案实验室';
+ drawChain();drawApps();drawPresets();drawSliders();drawRank();drawQs();drawPos();drawFlow();drawCases();
+ try{localStorage.setItem('lab-lang',l)}catch(e){}
+}
+$('#L-en').addEventListener('click',()=>setLang('en'));$('#L-zh').addEventListener('click',()=>setLang('zh'));
+let saved='en';try{saved=localStorage.getItem('lab-lang')||'en'}catch(e){}
+setLang(saved==='zh'?'zh':'en');
+}
+</script>
+</body>
+</html>
